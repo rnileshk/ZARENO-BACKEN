@@ -11,7 +11,9 @@ router.post("/", async (req, res) => {
   const { name, email, subject, message } = req.body;
 
   if (!name || !email || !message) {
-    return res.status(400).json({ error: "Please fill in all required fields." });
+    return res
+      .status(400)
+      .json({ error: "Please fill in all required fields." });
   }
 
   try {
@@ -20,7 +22,7 @@ router.post("/", async (req, res) => {
 
     // Admin email
     const adminMailOptions = {
-      to: process.env.EMAIL_USER,
+      to: process.env.ADMIN_EMAIL,
       subject: subject || "New Contact Form Message – ZARENO Beauty Salon",
       text: `
 You have received a new message from your website contact form:
@@ -50,7 +52,9 @@ Message: ${message}
       </tr>
       <tr>
         <td style="padding: 10px; border: 1px solid #eee;"><strong>Subject</strong></td>
-        <td style="padding: 10px; border: 1px solid #eee;">${subject || "N/A"}</td>
+        <td style="padding: 10px; border: 1px solid #eee;">${
+          subject || "N/A"
+        }</td>
       </tr>
       <tr>
         <td style="padding: 10px; border: 1px solid #eee;"><strong>Message</strong></td>
@@ -112,7 +116,9 @@ ZARENO Beauty Salon
     res.status(200).json({ message: "Message sent successfully!" });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Failed to send message. Please try again later." });
+    res
+      .status(500)
+      .json({ error: "Failed to send message. Please try again later." });
   }
 });
 
